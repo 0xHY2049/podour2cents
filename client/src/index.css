@@ -40,51 +40,50 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Brand colors */
+  /* Brand tokens */
   --color-brand-gold: oklch(0.84 0.12 85);
-  --color-brand-teal: oklch(0.42 0.08 185);
-  --color-brand-cream: oklch(0.99 0.01 95);
-  --color-brand-dark: oklch(0.25 0.04 185);
-  --color-brand-coral: oklch(0.65 0.18 25);
-  --font-family-heading: 'Sora', 'Noto Sans SC', sans-serif;
-  --font-family-body: 'DM Sans', 'Noto Sans SC', sans-serif;
-  --font-family-mono: 'Space Mono', monospace;
+  --color-brand-teal: oklch(0.42 0.08 180);
+  --color-brand-charcoal: oklch(0.2 0.01 260);
+  --color-brand-cream: oklch(0.99 0.01 90);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
 }
 
 :root {
-  --primary: oklch(0.42 0.08 185);
-  --primary-foreground: oklch(0.99 0.01 95);
-  --sidebar-primary: oklch(0.42 0.08 185);
-  --sidebar-primary-foreground: oklch(0.99 0.01 95);
-  --chart-1: oklch(0.84 0.12 85);
-  --chart-2: oklch(0.42 0.08 185);
-  --chart-3: oklch(0.65 0.18 25);
-  --chart-4: oklch(0.35 0.06 185);
-  --chart-5: oklch(0.75 0.10 85);
-  --radius: 0.5rem;
-  --background: oklch(0.99 0.005 95);
-  --foreground: oklch(0.2 0.04 185);
+  --radius: 0.25rem;
+  --background: oklch(0.99 0.005 90);
+  --foreground: oklch(0.2 0.01 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.04 185);
+  --card-foreground: oklch(0.2 0.01 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.04 185);
-  --secondary: oklch(0.96 0.01 85);
-  --secondary-foreground: oklch(0.3 0.04 185);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.5 0.03 185);
+  --popover-foreground: oklch(0.2 0.01 260);
+  --primary: oklch(0.2 0.01 260);
+  --primary-foreground: oklch(0.99 0.005 90);
+  --secondary: oklch(0.96 0.005 90);
+  --secondary-foreground: oklch(0.35 0.01 260);
+  --muted: oklch(0.95 0.005 90);
+  --muted-foreground: oklch(0.5 0.01 260);
   --accent: oklch(0.84 0.12 85);
-  --accent-foreground: oklch(0.2 0.04 185);
-  --destructive: oklch(0.65 0.18 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.02 85);
-  --input: oklch(0.9 0.02 85);
-  --ring: oklch(0.42 0.08 185);
-  --sidebar: oklch(0.99 0.005 95);
-  --sidebar-foreground: oklch(0.2 0.04 185);
-  --sidebar-accent: oklch(0.95 0.01 85);
-  --sidebar-accent-foreground: oklch(0.2 0.04 185);
-  --sidebar-border: oklch(0.9 0.02 85);
-  --sidebar-ring: oklch(0.42 0.08 185);
+  --accent-foreground: oklch(0.2 0.01 260);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0.005 90);
+  --input: oklch(0.88 0.005 90);
+  --ring: oklch(0.84 0.12 85);
+  --chart-1: oklch(0.84 0.12 85);
+  --chart-2: oklch(0.42 0.08 180);
+  --chart-3: oklch(0.3 0.01 260);
+  --chart-4: oklch(0.6 0.01 260);
+  --chart-5: oklch(0.75 0.08 85);
+  --sidebar: oklch(0.99 0.005 90);
+  --sidebar-foreground: oklch(0.2 0.01 260);
+  --sidebar-primary: oklch(0.84 0.12 85);
+  --sidebar-primary-foreground: oklch(0.2 0.01 260);
+  --sidebar-accent: oklch(0.96 0.005 90);
+  --sidebar-accent-foreground: oklch(0.2 0.01 260);
+  --sidebar-border: oklch(0.88 0.005 90);
+  --sidebar-ring: oklch(0.84 0.12 85);
 }
 
 @layer base {
@@ -93,10 +92,9 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sora', 'Noto Sans SC', sans-serif;
+    font-family: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -108,6 +106,9 @@
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 }
 
@@ -139,24 +140,33 @@
       max-width: 1280px;
     }
   }
-}
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
+  /* Editorial gold underline */
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: oklch(0.84 0.12 85);
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: oklch(0.95 0.01 85);
-}
-::-webkit-scrollbar-thumb {
-  background: oklch(0.42 0.08 185 / 0.3);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.42 0.08 185 / 0.5);
+  /* Editorial thin separator */
+  .editorial-separator {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, oklch(0.84 0.12 85), transparent);
+  }
+
+  /* Metric number style */
+  .metric-number {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
 }

@@ -1,656 +1,560 @@
 /*
- * Design: "温暖对话" Warm Dialogue — Humanist Tech
- * Brand: Gold #E8C95A + Teal #1A5C5C + Cream #FFFDF5
- * Typography: Sora (headings) + DM Sans / Noto Sans SC (body) + Space Mono (data)
+ * Design: "金融报刊" Editorial Finance — Neo-Editorial
+ * Charcoal #1A1A1A, Gold #E8C95A, Teal #1A5C5C, Cream #FFFDF5
+ * Layout: newspaper-style multi-column, asymmetric hero, thin gold separators
+ * Typography: Playfair Display (headings), Source Sans 3 + Noto Sans SC (body), DM Mono (data)
  */
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Mic, Play, BarChart3, Eye, Users, Crown,
-  Mail, ExternalLink, ChevronDown, ChevronUp,
-  Headphones, Globe, Quote, ArrowRight
-} from "lucide-react";
+import { useLang } from "@/contexts/LanguageContext";
 import { useInView } from "@/hooks/useInView";
 import { useCountUp } from "@/hooks/useCountUp";
 import {
-  BRAND, IMAGES, METRICS, HOSTS, AUDIENCE_CATEGORIES,
-  GUEST_CATEGORIES, PARTNERS, EPISODES
+  BRAND,
+  IMAGES,
+  METRICS,
+  HOSTS,
+  AUDIENCE_TAGS,
+  GUEST_CATEGORIES,
+  PLATFORMS,
+  B2B_SERVICES,
+  EPISODES,
+  type Episode,
 } from "@/lib/data";
+import {
+  Mic,
+  Play,
+  BarChart3,
+  Eye,
+  Users,
+  Crown,
+  ExternalLink,
+  Mail,
+  Globe,
+  ArrowUpRight,
+  Network,
+  Handshake,
+  ShieldCheck,
+  Headphones,
+  BookOpen,
+  Video,
+  MessageCircle,
+} from "lucide-react";
+import { motion } from "framer-motion";
 
-/* ─── Navbar ─── */
-function Navbar() {
-  const [open, setOpen] = useState(false);
-  const links = [
-    { label: "关于", href: "#about" },
-    { label: "数据", href: "#metrics" },
-    { label: "剧集", href: "#episodes" },
-    { label: "听众", href: "#audience" },
-    { label: "合作", href: "#contact" },
-  ];
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-brand-gold/20">
-      <div className="container flex items-center justify-between h-16">
-        <a href="#" className="flex items-center gap-3">
-          <img src={BRAND.logoCutout} alt={BRAND.name} className="h-8" />
-        </a>
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-brand-dark/70 hover:text-brand-teal transition-colors relative group"
-            >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-300" />
-            </a>
-          ))}
-          <a
-            href={BRAND.links.xiaoyuzhou}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal text-white text-sm font-medium rounded-lg hover:bg-brand-teal/90 transition-colors"
-          >
-            <Headphones className="w-4 h-4" />
-            立即收听
-          </a>
-        </div>
-        {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)} className="md:hidden p-2">
-          <div className="w-5 flex flex-col gap-1">
-            <span className={`block h-0.5 bg-brand-dark transition-all ${open ? "rotate-45 translate-y-1.5" : ""}`} />
-            <span className={`block h-0.5 bg-brand-dark transition-all ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 bg-brand-dark transition-all ${open ? "-rotate-45 -translate-y-1.5" : ""}`} />
-          </div>
-        </button>
-      </div>
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden bg-white border-b border-brand-gold/20"
-          >
-            <div className="container py-4 flex flex-col gap-3">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="text-sm font-medium text-brand-dark/70 py-2"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <a
-                href={BRAND.links.xiaoyuzhou}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-brand-teal text-white text-sm font-medium rounded-lg"
-              >
-                <Headphones className="w-4 h-4" />
-                立即收听
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
-  );
-}
-
-/* ─── Hero ─── */
-function Hero() {
-  return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden pt-16">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src={IMAGES.heroBg}
-          alt=""
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/40 to-transparent" />
-      </div>
-
-      <div className="container relative z-10">
-        <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-teal/10 rounded-full mb-6">
-              <Mic className="w-3.5 h-3.5 text-brand-teal" />
-              <span className="text-xs font-medium text-brand-teal tracking-wide uppercase">
-                Blockchain Payments Podcast
-              </span>
-            </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-dark leading-tight mb-4"
-          >
-            支无不言
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="text-lg sm:text-xl font-medium text-brand-teal mb-2"
-            style={{ fontFamily: "'Space Mono', monospace" }}
-          >
-            OUR TWO CENTS
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: "easeOut" }}
-            className="text-base sm:text-lg text-brand-dark/70 leading-relaxed mb-8 max-w-xl"
-          >
-            {BRAND.taglineCn}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-            className="flex flex-wrap gap-3"
-          >
-            <a
-              href={BRAND.links.xiaoyuzhou}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-brand-teal text-white font-semibold rounded-lg hover:bg-brand-teal/90 transition-all hover:shadow-lg hover:shadow-brand-teal/20"
-            >
-              <Headphones className="w-5 h-5" />
-              小宇宙收听
-            </a>
-            <a
-              href={BRAND.links.apple}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 text-brand-dark font-semibold rounded-lg border border-brand-gold/30 hover:bg-brand-gold/10 transition-all"
-            >
-              <Play className="w-5 h-5" />
-              Apple Podcast
-            </a>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── About ─── */
-function About() {
-  const { ref, isInView } = useInView();
-
-  return (
-    <section id="about" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      <div className="container" ref={ref}>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left: Text */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="inline-flex items-center gap-2 mb-4">
-              <div className="w-8 h-0.5 bg-brand-gold" />
-              <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">About Us</span>
-            </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-brand-dark mb-6 leading-tight">
-              全球新支付行业
-              <br />
-              <span className="text-brand-teal">深度对话的入口</span>
-            </h2>
-            <p className="text-brand-dark/70 leading-relaxed mb-6">
-              {BRAND.description}
-            </p>
-
-            <div className="flex items-start gap-4 p-4 bg-brand-cream rounded-xl border border-brand-gold/15">
-              <Quote className="w-8 h-8 text-brand-gold flex-shrink-0 mt-1" />
-              <p className="text-brand-dark/80 italic leading-relaxed">
-                "{BRAND.slogan}"
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Right: Hosts */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="space-y-6"
-          >
-            <div className="relative rounded-2xl overflow-hidden">
-              <img
-                src={IMAGES.aboutBg}
-                alt="Global payments network"
-                className="w-full h-48 object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/80 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <p className="text-white/90 text-sm font-medium">
-                  覆盖稳定币、跨境结算、新兴市场支付基础设施、合规与制度设计
-                </p>
-              </div>
-            </div>
-
-            {HOSTS.map((host, i) => (
-              <div
-                key={host.name}
-                className="flex gap-4 p-4 rounded-xl bg-brand-cream/50 border border-brand-gold/10 hover:border-brand-gold/30 transition-colors"
-              >
-                <div className="w-12 h-12 rounded-full bg-brand-teal/10 flex items-center justify-center flex-shrink-0">
-                  <span className="text-brand-teal font-bold text-lg">{host.name[0]}</span>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-brand-dark">{host.name}</h4>
-                  <p className="text-xs text-brand-teal font-medium mb-1">{host.role}</p>
-                  <p className="text-sm text-brand-dark/60 leading-relaxed">{host.bio}</p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Metrics ─── */
-const iconMap: Record<string, React.ReactNode> = {
-  mic: <Mic className="w-6 h-6" />,
-  play: <Play className="w-6 h-6" />,
-  chart: <BarChart3 className="w-6 h-6" />,
-  eye: <Eye className="w-6 h-6" />,
-  users: <Users className="w-6 h-6" />,
-  crown: <Crown className="w-6 h-6" />,
+/* ─── Icon map ─── */
+const METRIC_ICONS: Record<string, React.ReactNode> = {
+  mic: <Mic className="w-5 h-5" />,
+  play: <Play className="w-5 h-5" />,
+  chart: <BarChart3 className="w-5 h-5" />,
+  eye: <Eye className="w-5 h-5" />,
+  users: <Users className="w-5 h-5" />,
+  crown: <Crown className="w-5 h-5" />,
 };
 
-function MetricCard({ metric, isInView, delay }: { metric: typeof METRICS[0]; isInView: boolean; delay: number }) {
-  const display = useCountUp(metric.value, isInView);
+const SERVICE_ICONS: Record<string, React.ReactNode> = {
+  network: <Network className="w-6 h-6" />,
+  handshake: <Handshake className="w-6 h-6" />,
+  shield: <ShieldCheck className="w-6 h-6" />,
+};
+
+const PLATFORM_ICONS: Record<string, React.ReactNode> = {
+  podcast: <Headphones className="w-4 h-4" />,
+  article: <BookOpen className="w-4 h-4" />,
+  video: <Video className="w-4 h-4" />,
+  social: <MessageCircle className="w-4 h-4" />,
+};
+
+/* ─── Metric Card ─── */
+function MetricCard({ value, label, icon }: { value: string; label: string; icon: string }) {
+  const [ref, inView] = useInView({ threshold: 0.3 });
+  const displayed = useCountUp(value, inView);
+  return (
+    <div ref={ref} className="text-center py-6 px-3">
+      <div className="flex items-center justify-center mb-2 text-[#E8C95A]">
+        {METRIC_ICONS[icon]}
+      </div>
+      <div className="metric-number text-3xl md:text-4xl font-medium text-[#1A1A1A] mb-1">
+        {displayed}
+      </div>
+      <div className="text-sm text-[#666] tracking-wide uppercase font-medium">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Episode Row ─── */
+function EpisodeRow({ episode, index, lang }: { episode: Episode; index: number; lang: "zh" | "en" }) {
+  const title = typeof episode.title === "string" ? episode.title : episode.title[lang];
+
+  // Determine the primary link based on language
+  let primaryUrl = "#";
+  if (lang === "zh") {
+    primaryUrl = episode.xiaoyuzhouUrl || episode.youtubeUrl || "#";
+  } else {
+    primaryUrl = episode.youtubeUrl || episode.appleUrl || "#";
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
-      className="text-center p-6"
+    <motion.a
+      href={primaryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.03, duration: 0.4 }}
+      className="group flex items-center gap-4 md:gap-6 py-4 px-4 border-b border-[#e8e4dc] hover:bg-[#faf8f3] transition-colors"
     >
-      <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-teal/10 text-brand-teal mb-3">
-        {iconMap[metric.icon]}
-      </div>
-      <div
-        className="text-3xl lg:text-4xl font-bold text-brand-dark mb-1"
-        style={{ fontFamily: "'Space Mono', monospace" }}
-      >
-        {display}
-      </div>
-      <div className="text-sm text-brand-dark/60 font-medium">{metric.label}</div>
-    </motion.div>
-  );
-}
-
-function Metrics() {
-  const { ref, isInView } = useInView();
-
-  return (
-    <section id="metrics" className="py-20 lg:py-28 bg-brand-cream relative">
-      <div className="container" ref={ref}>
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-8 h-0.5 bg-brand-gold" />
-            <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">Key Metrics</span>
-            <div className="w-8 h-0.5 bg-brand-gold" />
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-brand-dark">
-            核心数据
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {METRICS.map((m, i) => (
-            <MetricCard key={m.label} metric={m} isInView={isInView} delay={i * 0.1} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Episodes ─── */
-function Episodes() {
-  const { ref, isInView } = useInView();
-  const [showAll, setShowAll] = useState(false);
-  const displayed = showAll ? EPISODES : EPISODES.slice(0, 8);
-
-  return (
-    <section id="episodes" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      {/* Decorative image */}
-      <div className="absolute top-0 right-0 w-96 h-96 opacity-10 pointer-events-none">
-        <img src={IMAGES.episodesDecor} alt="" className="w-full h-full object-contain" />
-      </div>
-
-      <div className="container relative z-10" ref={ref}>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-4">
-              <div className="w-8 h-0.5 bg-brand-gold" />
-              <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">Episodes</span>
-            </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-brand-dark">
-              节目列表
-            </h2>
-          </div>
-          <a
-            href={BRAND.links.xiaoyuzhou}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-brand-teal hover:underline"
+      <span className="metric-number text-xs text-[#999] w-12 shrink-0 tracking-wider">
+        {episode.ep}
+      </span>
+      <span className="flex-1 text-[#1A1A1A] group-hover:text-[#1A5C5C] transition-colors text-sm md:text-base leading-relaxed">
+        {title}
+        {episode.lang && (
+          <span className="ml-2 text-[10px] px-1.5 py-0.5 bg-[#E8C95A]/15 text-[#b89a30] rounded font-medium uppercase tracking-wider">
+            {episode.lang}
+          </span>
+        )}
+      </span>
+      <div className="flex items-center gap-2 shrink-0">
+        {episode.tags.slice(0, 2).map((tag) => (
+          <span
+            key={tag}
+            className="hidden md:inline text-[10px] px-2 py-0.5 border border-[#e0dcd4] text-[#888] rounded-sm tracking-wide"
           >
-            在小宇宙收听全部 <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
+            {tag}
+          </span>
+        ))}
+        <ArrowUpRight className="w-4 h-4 text-[#ccc] group-hover:text-[#E8C95A] transition-colors" />
+      </div>
+    </motion.a>
+  );
+}
 
-        <div className="grid md:grid-cols-2 gap-4">
-          {displayed.map((ep, i) => (
-            <motion.div
-              key={ep.ep}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: Math.min(i * 0.06, 0.5) }}
-              className="group flex gap-4 p-4 rounded-xl border border-brand-gold/10 hover:border-brand-gold/30 hover:bg-brand-cream/30 transition-all"
+/* ─── Section Heading ─── */
+function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <div className="mb-12">
+      <div className="flex items-center gap-4 mb-3">
+        <div className="w-8 h-[2px] bg-[#E8C95A]" />
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-[#1A1A1A] tracking-tight">
+          {title}
+        </h2>
+      </div>
+      {subtitle && (
+        <p className="text-[#666] text-base md:text-lg ml-12 max-w-2xl leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ─── Main Page ─── */
+export default function Home() {
+  const { lang, toggleLang, t } = useLang();
+
+  return (
+    <div className="min-h-screen bg-[#FDFCF8]">
+      {/* ═══ NAV ═══ */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#FDFCF8]/90 backdrop-blur-md border-b border-[#e8e4dc]">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <img
+              src={BRAND.logoCutout}
+              alt="支无不言"
+              className="h-9 w-auto"
+            />
+          </div>
+          <div className="flex items-center gap-6">
+            <a href="#about" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
+              {lang === "zh" ? "关于" : "About"}
+            </a>
+            <a href="#episodes" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
+              {lang === "zh" ? "节目" : "Episodes"}
+            </a>
+            <a href="#services" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
+              {lang === "zh" ? "服务" : "Services"}
+            </a>
+            <a href="#contact" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
+              {lang === "zh" ? "联系" : "Contact"}
+            </a>
+            <button
+              onClick={toggleLang}
+              className="flex items-center gap-1.5 text-sm px-3 py-1.5 border border-[#d4d0c8] rounded-sm hover:border-[#E8C95A] hover:text-[#1A5C5C] transition-all"
             >
-              <div className="flex-shrink-0 w-14 h-14 rounded-lg bg-brand-teal/8 flex items-center justify-center">
-                <span
-                  className="text-xs font-bold text-brand-teal"
-                  style={{ fontFamily: "'Space Mono', monospace" }}
-                >
-                  {ep.ep}
-                </span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <h4 className="font-semibold text-brand-dark text-sm leading-snug mb-2 group-hover:text-brand-teal transition-colors line-clamp-2">
-                  {ep.title}
-                  {ep.lang && (
-                    <span className="ml-2 inline-flex items-center px-1.5 py-0.5 bg-brand-gold/20 text-brand-dark/60 text-[10px] font-bold rounded">
-                      {ep.lang}
-                    </span>
+              <Globe className="w-3.5 h-3.5" />
+              {lang === "zh" ? "EN" : "中文"}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* ═══ HERO ═══ */}
+      <section
+        className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
+        style={{
+          backgroundImage: `url(${IMAGES.heroBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <div className="grid md:grid-cols-5 gap-8 md:gap-12 items-start">
+            {/* Left: 3 cols */}
+            <div className="md:col-span-3">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <p className="text-xs tracking-[0.3em] text-[#999] uppercase mb-4 font-medium">
+                  {lang === "zh" ? "独立媒体 · 播客 · 专栏" : "Independent Media · Podcast · Column"}
+                </p>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#1A1A1A] leading-[1.15] mb-6 tracking-tight">
+                  {t(BRAND.tagline)}
+                </h1>
+                <p className="text-lg md:text-xl text-[#555] leading-relaxed max-w-xl mb-8">
+                  {t(BRAND.slogan)}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {lang === "zh" ? (
+                    <>
+                      <a
+                        href={BRAND.links.xiaoyuzhou}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333] transition-colors"
+                      >
+                        <Headphones className="w-4 h-4" />
+                        小宇宙收听
+                      </a>
+                      <a
+                        href={BRAND.links.youtube}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#1A1A1A] text-[#1A1A1A] text-sm font-medium hover:bg-[#1A1A1A] hover:text-white transition-colors"
+                      >
+                        <Video className="w-4 h-4" />
+                        YouTube
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href={BRAND.links.apple}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-[#333] transition-colors"
+                      >
+                        <Headphones className="w-4 h-4" />
+                        Apple Podcasts
+                      </a>
+                      <a
+                        href={BRAND.links.youtube}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#1A1A1A] text-[#1A1A1A] text-sm font-medium hover:bg-[#1A1A1A] hover:text-white transition-colors"
+                      >
+                        <Video className="w-4 h-4" />
+                        YouTube
+                      </a>
+                    </>
                   )}
-                </h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {ep.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 bg-brand-gold/10 text-brand-dark/50 text-[11px] font-medium rounded-full"
+                </div>
+              </motion.div>
+            </div>
+            {/* Right: 2 cols — Key metrics */}
+            <div className="md:col-span-2">
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="bg-white/70 backdrop-blur-sm border border-[#e8e4dc] p-6"
+              >
+                <p className="text-xs tracking-[0.2em] text-[#999] uppercase mb-4 font-medium">
+                  {lang === "zh" ? "核心数据" : "Key Metrics"}
+                </p>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                  {METRICS.map((m) => (
+                    <div key={m.icon} className="py-2">
+                      <div className="metric-number text-2xl md:text-3xl font-medium text-[#1A1A1A]">
+                        {m.value}
+                      </div>
+                      <div className="text-xs text-[#888] mt-1 tracking-wide">
+                        {t(m.label)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ EDITORIAL SEPARATOR ═══ */}
+      <div className="editorial-separator" />
+
+      {/* ═══ ABOUT ═══ */}
+      <section id="about" className="py-20 md:py-28">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <SectionHeading
+            title={lang === "zh" ? "关于我们" : "About Us"}
+            subtitle={lang === "zh" ? "一档聚焦区块链支付与稳定币的中文独立媒体" : "An independent Chinese-language media outlet on blockchain payments"}
+          />
+
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16">
+            {/* Description */}
+            <div>
+              <p className="text-[#444] text-base md:text-lg leading-[1.8] mb-8">
+                {t(BRAND.description)}
+              </p>
+              {/* Platforms */}
+              <div>
+                <p className="text-xs tracking-[0.2em] text-[#999] uppercase mb-4 font-medium">
+                  {lang === "zh" ? "全平台分发" : "Available On"}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {PLATFORMS.map((p) => (
+                    <a
+                      key={p.url + t(p.name)}
+                      href={p.url}
+                      target={p.url === "#" ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 border border-[#e0dcd4] text-[#666] hover:border-[#E8C95A] hover:text-[#1A5C5C] transition-all rounded-sm"
                     >
-                      {tag}
-                    </span>
+                      {PLATFORM_ICONS[p.type]}
+                      {t(p.name)}
+                    </a>
                   ))}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {EPISODES.length > 8 && (
-          <div className="text-center mt-8">
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-brand-teal border border-brand-teal/20 rounded-lg hover:bg-brand-teal/5 transition-colors"
-            >
-              {showAll ? (
-                <>收起 <ChevronUp className="w-4 h-4" /></>
-              ) : (
-                <>查看全部 {EPISODES.length} 期 <ChevronDown className="w-4 h-4" /></>
-              )}
-            </button>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-/* ─── Audience ─── */
-function Audience() {
-  const { ref, isInView } = useInView();
-
-  return (
-    <section id="audience" className="py-20 lg:py-28 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img src={IMAGES.networkIllustration} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-brand-teal/92" />
-      </div>
-
-      <div className="container relative z-10" ref={ref}>
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-8 h-0.5 bg-brand-gold" />
-            <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">Audience</span>
-            <div className="w-8 h-0.5 bg-brand-gold" />
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">
-            听众画像
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto">
-            我们的听众覆盖全球支付、金融与加密生态的核心从业者与决策者
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {AUDIENCE_CATEGORIES.map((cat, i) => (
-            <motion.div
-              key={cat.category}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="p-5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 hover:bg-white/15 transition-colors"
-            >
-              <h4 className="font-semibold text-brand-gold text-sm mb-2">{cat.category}</h4>
-              <p className="text-white/70 text-sm leading-relaxed">{cat.orgs}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Guests ─── */
-function Guests() {
-  const { ref, isInView } = useInView();
-
-  return (
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="container" ref={ref}>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Left: Guest categories */}
-          <div>
-            <div className="inline-flex items-center gap-2 mb-4">
-              <div className="w-8 h-0.5 bg-brand-gold" />
-              <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">Guests</span>
             </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-brand-dark mb-6">
-              嘉宾阵容
-            </h2>
-            <p className="text-brand-dark/70 leading-relaxed mb-8">
-              我们的嘉宾涵盖新支付生态的完整光谱，从传统支付巨头到新兴加密基础设施，从持牌金融机构到前沿 AI 创新者。
-            </p>
 
-            <div className="space-y-4">
-              {GUEST_CATEGORIES.map((g, i) => (
-                <motion.div
-                  key={g.category}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="flex gap-4 items-start"
-                >
-                  <div className="w-2 h-2 rounded-full bg-brand-gold mt-2 flex-shrink-0" />
+            {/* Hosts */}
+            <div className="space-y-8">
+              <p className="text-xs tracking-[0.2em] text-[#999] uppercase font-medium">
+                {lang === "zh" ? "主理人" : "Hosts"}
+              </p>
+              {HOSTS.map((host) => (
+                <div key={host.name} className="flex gap-4">
+                  <div className="w-1 bg-[#E8C95A] shrink-0 rounded-full" />
                   <div>
-                    <h4 className="font-semibold text-brand-dark text-sm">{g.category}</h4>
-                    <p className="text-brand-dark/60 text-sm">{g.names}</p>
+                    <h3 className="text-lg font-semibold text-[#1A1A1A] mb-0.5" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                      {host.name}
+                    </h3>
+                    <p className="text-xs text-[#E8C95A] tracking-wide uppercase mb-2 font-medium">
+                      {t(host.role)}
+                    </p>
+                    <p className="text-sm text-[#555] leading-relaxed">
+                      {t(host.bio)}
+                    </p>
+                    {host.social.x && (
+                      <a
+                        href={`https://x.com/${host.social.x}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[#999] hover:text-[#1A5C5C] mt-2 transition-colors"
+                      >
+                        @{host.social.x}
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
-
-          {/* Right: Partners */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
-          >
-            <div className="inline-flex items-center gap-2 mb-4">
-              <div className="w-8 h-0.5 bg-brand-gold" />
-              <span className="text-sm font-semibold text-brand-gold tracking-wider uppercase">Partners</span>
-            </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-brand-dark mb-6">
-              合作品牌
-            </h2>
-            <p className="text-brand-dark/70 leading-relaxed mb-8">
-              我们与行业领先品牌建立了深度内容合作关系。
-            </p>
-
-            <div className="grid grid-cols-2 gap-4">
-              {PARTNERS.map((p, i) => (
-                <motion.div
-                  key={p}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                  className="flex items-center justify-center p-6 rounded-xl border border-brand-gold/15 bg-brand-cream/30 hover:border-brand-gold/30 transition-colors"
-                >
-                  <span className="text-lg font-bold text-brand-teal">{p}</span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-/* ─── CTA / Contact ─── */
-function Contact() {
-  const { ref, isInView } = useInView();
+      <div className="editorial-separator" />
 
-  return (
-    <section id="contact" className="py-20 lg:py-28 relative overflow-hidden">
-      <div className="absolute inset-0">
-        <img src={IMAGES.ctaBg} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-dark/85 via-brand-dark/75 to-brand-teal/60" />
-      </div>
+      {/* ═══ AUDIENCE ═══ */}
+      <section className="py-20 md:py-28 bg-[#FAFAF6]">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <SectionHeading
+            title={lang === "zh" ? "听众覆盖" : "Audience Reach"}
+            subtitle={lang === "zh" ? "覆盖支付、金融科技、加密与投资领域的专业人士" : "Reaching professionals across payments, fintech, crypto and investment"}
+          />
 
-      <div className="container relative z-10" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="max-w-2xl mx-auto text-center"
-        >
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            与我们合作
-          </h2>
-          <p className="text-white/80 leading-relaxed mb-8 text-lg">
-            无论是品牌曝光、深度内容合作还是战略合作伙伴关系，我们期待与您一起探索新支付的无限可能。
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4 mb-10">
-            <a
-              href={`mailto:${BRAND.email}`}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold text-brand-dark font-semibold rounded-lg hover:bg-brand-gold/90 transition-all hover:shadow-lg hover:shadow-brand-gold/20"
-            >
-              <Mail className="w-5 h-5" />
-              联系我们
-            </a>
-            <a
-              href={BRAND.links.substack}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white/15 text-white font-semibold rounded-lg border border-white/20 hover:bg-white/25 transition-all backdrop-blur-sm"
-            >
-              <Globe className="w-5 h-5" />
-              订阅 Newsletter
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="flex justify-center gap-6">
-            {[
-              { label: "小宇宙", href: BRAND.links.xiaoyuzhou },
-              { label: "Apple Podcast", href: BRAND.links.apple },
-              { label: "YouTube", href: BRAND.links.youtube },
-              { label: "X / Twitter", href: BRAND.links.twitter },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/60 text-sm hover:text-brand-gold transition-colors"
+          <div className="flex flex-wrap gap-3">
+            {(lang === "zh" ? AUDIENCE_TAGS.zh : AUDIENCE_TAGS.en).map((tag) => (
+              <span
+                key={tag}
+                className="px-4 py-2 text-sm border border-[#d4d0c8] text-[#555] hover:border-[#E8C95A] hover:bg-[#E8C95A]/5 transition-all cursor-default"
               >
-                {s.label}
-              </a>
+                {tag}
+              </span>
             ))}
           </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
 
-/* ─── Footer ─── */
-function Footer() {
-  return (
-    <footer className="py-8 bg-brand-dark">
-      <div className="container flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <img src={BRAND.logoCutout} alt={BRAND.name} className="h-6 brightness-0 invert opacity-60" />
-          <span className="text-white/40 text-sm">
-            © 2025 {BRAND.nameEn}. All rights reserved.
-          </span>
+          {/* Guest categories */}
+          <div className="mt-16">
+            <p className="text-xs tracking-[0.2em] text-[#999] uppercase mb-6 font-medium">
+              {lang === "zh" ? "往期嘉宾来自" : "Past Guests From"}
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {GUEST_CATEGORIES.map((gc) => (
+                <div key={gc.names} className="border-l-2 border-[#E8C95A] pl-4">
+                  <p className="text-xs text-[#999] uppercase tracking-wide mb-1 font-medium">
+                    {t(gc.category)}
+                  </p>
+                  <p className="text-sm text-[#444]">{gc.names}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        <a
-          href={`mailto:${BRAND.email}`}
-          className="text-white/40 text-sm hover:text-brand-gold transition-colors"
-        >
-          {BRAND.email}
-        </a>
-      </div>
-    </footer>
-  );
-}
+      </section>
 
-/* ─── Page ─── */
-export default function Home() {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Metrics />
-      <Episodes />
-      <Audience />
-      <Guests />
-      <Contact />
-      <Footer />
+      <div className="editorial-separator" />
+
+      {/* ═══ EPISODES ═══ */}
+      <section id="episodes" className="py-20 md:py-28">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <SectionHeading
+            title={lang === "zh" ? "节目目录" : "Episode Index"}
+            subtitle={lang === "zh"
+              ? "点击跳转收听 · 中文版链接至小宇宙"
+              : "Click to listen · Links to YouTube"
+            }
+          />
+
+          <div className="border border-[#e8e4dc] bg-white">
+            {/* Header */}
+            <div className="flex items-center gap-4 md:gap-6 py-3 px-4 border-b border-[#e8e4dc] bg-[#FAFAF6]">
+              <span className="metric-number text-[10px] text-[#999] w-12 shrink-0 tracking-[0.2em] uppercase">
+                {lang === "zh" ? "期号" : "EP#"}
+              </span>
+              <span className="flex-1 text-[10px] text-[#999] tracking-[0.2em] uppercase">
+                {lang === "zh" ? "标题" : "Title"}
+              </span>
+              <span className="text-[10px] text-[#999] tracking-[0.2em] uppercase hidden md:block">
+                {lang === "zh" ? "标签" : "Tags"}
+              </span>
+            </div>
+            {/* Rows */}
+            {EPISODES.map((ep, i) => (
+              <EpisodeRow key={ep.ep} episode={ep} index={i} lang={lang} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="editorial-separator" />
+
+      {/* ═══ B2B SERVICES ═══ */}
+      <section id="services" className="py-20 md:py-28 bg-[#FAFAF6]">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <SectionHeading
+            title={lang === "zh" ? "企业服务" : "B2B Services"}
+            subtitle={lang === "zh"
+              ? "除内容创作外，我们也为企业提供以下专业服务"
+              : "Beyond content creation, we also offer the following professional services"
+            }
+          />
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {B2B_SERVICES.map((svc) => (
+              <motion.div
+                key={t(svc.title)}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="bg-white border border-[#e8e4dc] p-8 hover:border-[#E8C95A] transition-colors group"
+              >
+                <div className="w-10 h-10 flex items-center justify-center border border-[#e8e4dc] text-[#999] group-hover:border-[#E8C95A] group-hover:text-[#E8C95A] transition-colors mb-5">
+                  {SERVICE_ICONS[svc.icon]}
+                </div>
+                <h3 className="text-lg font-semibold text-[#1A1A1A] mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                  {t(svc.title)}
+                </h3>
+                <p className="text-sm text-[#666] leading-relaxed">
+                  {t(svc.desc)}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CTA ═══ */}
+      <section
+        id="contact"
+        className="relative py-20 md:py-28 overflow-hidden"
+        style={{
+          backgroundImage: `url(${IMAGES.ctaBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-[#1A1A1A]/85" />
+        <div className="relative max-w-[1280px] mx-auto px-4 md:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-xs tracking-[0.3em] text-[#E8C95A] uppercase mb-4 font-medium">
+              {lang === "zh" ? "商务合作" : "Business Inquiry"}
+            </p>
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            >
+              {lang === "zh" ? "让我们开始对话" : "Let's Start a Conversation"}
+            </h2>
+            <p className="text-[#aaa] text-base md:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+              {lang === "zh"
+                ? "无论是内容合作、品牌赞助，还是企业服务需求，欢迎与我们联系。"
+                : "Whether it's content collaboration, brand sponsorship, or enterprise services — we'd love to hear from you."}
+            </p>
+            <a
+              href={`mailto:${BRAND.email}`}
+              className="inline-flex items-center gap-2 px-8 py-3 bg-[#E8C95A] text-[#1A1A1A] text-sm font-semibold hover:bg-[#d4b84e] transition-colors tracking-wide"
+            >
+              <Mail className="w-4 h-4" />
+              {BRAND.email}
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ FOOTER ═══ */}
+      <footer className="py-12 border-t border-[#e8e4dc]">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <img src={BRAND.logoCutout} alt="支无不言" className="h-7 w-auto opacity-70" />
+              <span className="text-xs text-[#999]">
+                &copy; {new Date().getFullYear()} PodOur2Cents. All rights reserved.
+              </span>
+            </div>
+            <div className="flex items-center gap-4">
+              {[
+                { label: "X", url: BRAND.links.twitter },
+                { label: "YouTube", url: BRAND.links.youtube },
+                { label: "Substack", url: BRAND.links.substack },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#999] hover:text-[#1A5C5C] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
