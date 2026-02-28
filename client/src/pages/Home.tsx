@@ -66,8 +66,8 @@ const PLATFORM_ICONS: Record<string, React.ReactNode> = {
 
 /* ─── Metric Card ─── */
 function MetricCard({ value, label, icon }: { value: string; label: string; icon: string }) {
-  const [ref, inView] = useInView({ threshold: 0.3 });
-  const displayed = useCountUp(value, inView);
+  const { ref, isInView } = useInView(0.3);
+  const displayed = useCountUp(value, isInView);
   return (
     <div ref={ref} className="text-center py-6 px-3">
       <div className="flex items-center justify-center mb-2 text-[#E8C95A]">
