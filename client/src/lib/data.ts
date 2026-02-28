@@ -28,7 +28,6 @@ export const BRAND = {
     apple: "https://podcasts.apple.com/gb/podcast/%E6%94%AF%E6%97%A0%E4%B8%8D%E8%A8%80/id1819524421",
     youtube: "https://www.youtube.com/@PodOur2Cents",
     twitter: "https://x.com/PodOur2Cents",
-    substack: "https://podour2cents.substack.com",
   },
 };
 
@@ -120,8 +119,7 @@ export const PLATFORMS = [
   { name: { zh: "小宇宙", en: "Xiaoyuzhou FM" }, type: "podcast", url: "https://www.xiaoyuzhoufm.com/podcast/681b47122ad01a51a21cd515" },
   { name: { zh: "Apple Podcasts", en: "Apple Podcasts" }, type: "podcast", url: "https://podcasts.apple.com/gb/podcast/%E6%94%AF%E6%97%A0%E4%B8%8D%E8%A8%80/id1819524421" },
   { name: { zh: "YouTube", en: "YouTube" }, type: "video", url: "https://www.youtube.com/@PodOur2Cents" },
-  { name: { zh: "微信公众号", en: "WeChat Official" }, type: "article", url: "#" },
-  { name: { zh: "Substack 专栏", en: "Substack" }, type: "article", url: "https://podour2cents.substack.com" },
+  { name: { zh: "微信公众号", en: "WeChat Official" }, type: "article", url: "" },
   { name: { zh: "X (Twitter)", en: "X (Twitter)" }, type: "social", url: "https://x.com/PodOur2Cents" },
 ];
 

@@ -372,18 +372,29 @@ export default function Home() {
                   {lang === "zh" ? "全平台分发" : "Available On"}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {PLATFORMS.map((p) => (
-                    <a
-                      key={p.url + t(p.name)}
-                      href={p.url}
-                      target={p.url === "#" ? undefined : "_blank"}
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 border border-[#e0dcd4] text-[#666] hover:border-[#E8C95A] hover:text-[#1A5C5C] transition-all rounded-sm"
-                    >
-                      {PLATFORM_ICONS[p.type]}
-                      {t(p.name)}
-                    </a>
-                  ))}
+                  {PLATFORMS.map((p) => {
+                    const cls = "inline-flex items-center gap-1.5 text-xs px-3 py-1.5 border border-[#e0dcd4] text-[#666] hover:border-[#E8C95A] hover:text-[#1A5C5C] transition-all rounded-sm";
+                    if (!('url' in p) || !p.url) {
+                      return (
+                        <span key={t(p.name)} className={cls}>
+                          {PLATFORM_ICONS[p.type]}
+                          {t(p.name)}
+                        </span>
+                      );
+                    }
+                    return (
+                      <a
+                        key={p.url + t(p.name)}
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cls}
+                      >
+                        {PLATFORM_ICONS[p.type]}
+                        {t(p.name)}
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -614,7 +625,7 @@ export default function Home() {
               {[
                 { label: "X", url: BRAND.links.twitter },
                 { label: "YouTube", url: BRAND.links.youtube },
-                { label: "Substack", url: BRAND.links.substack },
+
               ].map((link) => (
                 <a
                   key={link.label}
