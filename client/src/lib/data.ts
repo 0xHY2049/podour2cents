@@ -36,6 +36,22 @@ export const IMAGES = {
   heroBg: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/editorial-hero-bg-knF6mri4KsBhK8csFEqiRB.webp",
   ctaBg: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/editorial-cta-bg-AndeNMcneZw2sXCHyqHaDJ.webp",
   pattern: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/editorial-pattern-6LeRj8ZTkjaTJcGt3vBDwE.webp",
+  // Video screenshots from YouTube
+  ep19: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep19_guest_77ee340f.jpg",
+  ep13: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep13_guest_faa00446.jpg",
+  ep15: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep15_guest_d005d46b.jpg",
+  ep14: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep14_guest_543c3a7e.jpg",
+  ep02: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep02_guest_18e891cd.jpg",
+  logoSquareNew: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/支无不言logo正方形_e0c8fe17.png",
+};
+
+// Map some episodes to their screenshot images for featured display
+export const EPISODE_IMAGES: Record<string, string> = {
+  EP19: IMAGES.ep19,
+  EP15: IMAGES.ep15,
+  EP14: IMAGES.ep14,
+  EP13: IMAGES.ep13,
+  EP02: IMAGES.ep02,
 };
 
 export const METRICS = [
@@ -144,6 +160,7 @@ export type Episode = {
   youtubeUrl?: string;
   appleUrl?: string;
   lang?: string;
+  imageUrl?: string;
 };
 
 export const EPISODES: Episode[] = [
@@ -153,6 +170,7 @@ export const EPISODES: Episode[] = [
     tags: ["Wallet", "Consumer App"],
     xiaoyuzhouUrl: "https://www.xiaoyuzhoufm.com/episode/691cb1bdcbba038b4231eec9",
     youtubeUrl: "https://www.youtube.com/watch?v=_8QVfu54GV0",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep19_guest_77ee340f.jpg",
   },
   {
     ep: "EP18",
@@ -187,6 +205,7 @@ export const EPISODES: Episode[] = [
     tags: ["AI Agent", "Investment"],
     xiaoyuzhouUrl: "https://www.xiaoyuzhoufm.com/episode/68f28022456ffec65e4e2463",
     youtubeUrl: "https://www.youtube.com/watch?v=xBcS5a21c88",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep15_guest_d005d46b.jpg",
   },
   {
     ep: "EP14",
@@ -194,6 +213,7 @@ export const EPISODES: Episode[] = [
     tags: ["B2B", "Cross-border"],
     xiaoyuzhouUrl: "https://www.xiaoyuzhoufm.com/episode/68ca5e20a56ca3e0c4ddcfd4",
     youtubeUrl: "https://www.youtube.com/watch?v=OhegHGSpkTQ",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep14_guest_543c3a7e.jpg",
   },
   {
     ep: "EP13",
@@ -201,6 +221,7 @@ export const EPISODES: Episode[] = [
     tags: ["AI Payments", "x402"],
     xiaoyuzhouUrl: "https://www.xiaoyuzhoufm.com/episode/68c2a0c1a56ca3e0c4e80026",
     youtubeUrl: "https://www.youtube.com/watch?v=eqQ5mreVsZU",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep13_guest_faa00446.jpg",
   },
   {
     ep: "EP12",
@@ -277,6 +298,7 @@ export const EPISODES: Episode[] = [
     tags: ["Circle", "Stablecoin"],
     xiaoyuzhouUrl: "https://www.xiaoyuzhoufm.com/podcast/681b47122ad01a51a21cd515",
     youtubeUrl: "https://www.youtube.com/watch?v=Tev2gmzvYLo",
+    imageUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028237570/j99ySUGB2d77VZwnsDk6gG/ep02_guest_18e891cd.jpg",
   },
   {
     ep: "EP01",

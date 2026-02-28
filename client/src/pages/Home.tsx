@@ -40,6 +40,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 /* ─── Icon map ─── */
 const METRIC_ICONS: Record<string, React.ReactNode> = {
@@ -64,30 +65,81 @@ const PLATFORM_ICONS: Record<string, React.ReactNode> = {
   social: <MessageCircle className="w-4 h-4" />,
 };
 
-/* ─── Metric Card ─── */
-function MetricCard({ value, label, icon }: { value: string; label: string; icon: string }) {
+/* ─── Metric Card (used in hero sidebar) ─── */
+function MetricCard({ value, label }: { value: string; label: string }) {
   const { ref, isInView } = useInView(0.3);
   const displayed = useCountUp(value, isInView);
   return (
-    <div ref={ref} className="text-center py-6 px-3">
-      <div className="flex items-center justify-center mb-2 text-[#E8C95A]">
-        {METRIC_ICONS[icon]}
-      </div>
-      <div className="metric-number text-3xl md:text-4xl font-medium text-[#1A1A1A] mb-1">
+    <div ref={ref} className="py-2">
+      <div className="metric-number text-2xl md:text-3xl font-medium text-[#1A1A1A]">
         {displayed}
       </div>
-      <div className="text-sm text-[#666] tracking-wide uppercase font-medium">
+      <div className="text-xs text-[#888] mt-1 tracking-wide">
         {label}
       </div>
     </div>
   );
 }
 
-/* ─── Episode Row ─── */
-function EpisodeRow({ episode, index, lang }: { episode: Episode; index: number; lang: "zh" | "en" }) {
-  const title = typeof episode.title === "string" ? episode.title : episode.title[lang];
+/* ─── Featured Episode Card (with image) ─── */
+function FeaturedEpisodeCard({ episode, lang }: { episode: Episode; lang: "zh" | "en" }) {
+  const title = episode.title[lang];
+  let primaryUrl = "#";
+  if (lang === "zh") {
+    primaryUrl = episode.xiaoyuzhouUrl || episode.youtubeUrl || "#";
+  } else {
+    primaryUrl = episode.youtubeUrl || episode.appleUrl || "#";
+  }
 
-  // Determine the primary link based on language
+  return (
+    <motion.a
+      href={primaryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="group block overflow-hidden border border-[#e8e4dc] bg-white hover:border-[#E8C95A] transition-all"
+    >
+      {episode.imageUrl && (
+        <div className="relative aspect-video overflow-hidden bg-[#f0ede6]">
+          <img
+            src={episode.imageUrl}
+            alt={title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <span className="absolute bottom-3 left-3 metric-number text-xs text-white/90 tracking-wider bg-black/30 px-2 py-0.5 backdrop-blur-sm">
+            {episode.ep}
+          </span>
+        </div>
+      )}
+      <div className="p-4">
+        <h3 className="text-sm md:text-base font-medium text-[#1A1A1A] group-hover:text-[#1A5C5C] transition-colors leading-snug mb-2 line-clamp-2">
+          {title}
+        </h3>
+        <div className="flex items-center justify-between">
+          <div className="flex gap-1.5">
+            {episode.tags.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="text-[10px] px-2 py-0.5 border border-[#e0dcd4] text-[#888] rounded-sm tracking-wide"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#ccc] group-hover:text-[#E8C95A] transition-colors" />
+        </div>
+      </div>
+    </motion.a>
+  );
+}
+
+/* ─── Episode Row (text-only, for non-featured episodes) ─── */
+function EpisodeRow({ episode, index, lang }: { episode: Episode; index: number; lang: "zh" | "en" }) {
+  const title = episode.title[lang];
   let primaryUrl = "#";
   if (lang === "zh") {
     primaryUrl = episode.xiaoyuzhouUrl || episode.youtubeUrl || "#";
@@ -154,6 +206,13 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle?: string 
 /* ─── Main Page ─── */
 export default function Home() {
   const { lang, toggleLang, t } = useLang();
+  const [showAll, setShowAll] = useState(false);
+
+  // Separate featured episodes (with images) from the rest
+  const featuredEpisodes = EPISODES.filter((ep) => ep.imageUrl);
+  const allEpisodes = EPISODES;
+  const displayedEpisodes = showAll ? allEpisodes : allEpisodes.slice(0, 8);
+  const remainingCount = allEpisodes.length - 8;
 
   return (
     <div className="min-h-screen bg-[#FDFCF8]">
@@ -162,10 +221,13 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
-              src={BRAND.logoCutout}
+              src={IMAGES.logoSquareNew}
               alt="支无不言"
-              className="h-9 w-auto"
+              className="h-10 w-10 rounded-md"
             />
+            <span className="hidden sm:block text-base font-semibold text-[#1A1A1A] tracking-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+              {lang === "zh" ? "支无不言" : "PodOur2Cents"}
+            </span>
           </div>
           <div className="flex items-center gap-6">
             <a href="#about" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
@@ -278,14 +340,7 @@ export default function Home() {
                 </p>
                 <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                   {METRICS.map((m) => (
-                    <div key={m.icon} className="py-2">
-                      <div className="metric-number text-2xl md:text-3xl font-medium text-[#1A1A1A]">
-                        {m.value}
-                      </div>
-                      <div className="text-xs text-[#888] mt-1 tracking-wide">
-                        {t(m.label)}
-                      </div>
-                    </div>
+                    <MetricCard key={m.icon} value={m.value} label={t(m.label)} />
                   ))}
                 </div>
               </motion.div>
@@ -423,6 +478,14 @@ export default function Home() {
             }
           />
 
+          {/* Featured episodes with images — magazine-style grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
+            {featuredEpisodes.map((ep) => (
+              <FeaturedEpisodeCard key={ep.ep} episode={ep} lang={lang} />
+            ))}
+          </div>
+
+          {/* All episodes table */}
           <div className="border border-[#e8e4dc] bg-white">
             {/* Header */}
             <div className="flex items-center gap-4 md:gap-6 py-3 px-4 border-b border-[#e8e4dc] bg-[#FAFAF6]">
@@ -437,10 +500,22 @@ export default function Home() {
               </span>
             </div>
             {/* Rows */}
-            {EPISODES.map((ep, i) => (
+            {displayedEpisodes.map((ep, i) => (
               <EpisodeRow key={ep.ep} episode={ep} index={i} lang={lang} />
             ))}
           </div>
+
+          {/* Show more button */}
+          {!showAll && remainingCount > 0 && (
+            <div className="text-center mt-6">
+              <button
+                onClick={() => setShowAll(true)}
+                className="inline-flex items-center gap-2 text-sm text-[#888] hover:text-[#1A5C5C] transition-colors border-b border-dashed border-[#ccc] hover:border-[#1A5C5C] pb-0.5"
+              >
+                {lang === "zh" ? `展开全部 ${allEpisodes.length} 期` : `Show all ${allEpisodes.length} episodes`}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -530,7 +605,7 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <img src={BRAND.logoCutout} alt="支无不言" className="h-7 w-auto opacity-70" />
+              <img src={IMAGES.logoSquareNew} alt="支无不言" className="h-8 w-8 rounded-sm" />
               <span className="text-xs text-[#999]">
                 &copy; {new Date().getFullYear()} PodOur2Cents. All rights reserved.
               </span>
