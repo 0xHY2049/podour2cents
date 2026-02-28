@@ -70,7 +70,7 @@ export const HOSTS = [
       zh: "6+ 年财经媒体记者经验，华语公共物品基金 GCC 核心贡献者，关注加密的实际落地应用。",
       en: "6+ years as a financial journalist. Core contributor to GCC (Greater China Commons). Focused on real-world crypto adoption.",
     },
-    social: { x: "0xHY2049" },
+    social: { x: "withhazelhu" },
   },
   {
     name: "Ivy Zeng",
@@ -120,6 +120,7 @@ export const PLATFORMS = [
   { name: { zh: "Apple Podcasts", en: "Apple Podcasts" }, type: "podcast", url: "https://podcasts.apple.com/gb/podcast/%E6%94%AF%E6%97%A0%E4%B8%8D%E8%A8%80/id1819524421" },
   { name: { zh: "YouTube", en: "YouTube" }, type: "video", url: "https://www.youtube.com/@PodOur2Cents" },
   { name: { zh: "微信公众号", en: "WeChat Official" }, type: "article", url: "" },
+  { name: { zh: "Spotify", en: "Spotify" }, type: "podcast", url: "https://open.spotify.com/show/4wwIzznkDVFCPPhhiczcEV" },
   { name: { zh: "X (Twitter)", en: "X (Twitter)" }, type: "social", url: "https://x.com/PodOur2Cents" },
 ];
 
