@@ -39,10 +39,16 @@ export function getSessionCookieOptions(
   //       ? hostname
   //       : undefined;
 
+  const secure = isSecureRequest(req);
+
   return {
     httpOnly: true,
     path: "/",
-    sameSite: "none",
-    secure: isSecureRequest(req),
+    // SameSite=None requires Secure=true; browsers silently reject the cookie
+    // otherwise.  Since API calls and the OAuth callback are same-origin,
+    // Lax is the correct (and safer) default.  We only fall back to None when
+    // the connection is known to be secure.
+    sameSite: secure ? "none" : "lax",
+    secure,
   };
 }
