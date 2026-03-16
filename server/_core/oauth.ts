@@ -9,6 +9,33 @@ function getQueryParam(req: Request, key: string): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
+/**
+ * Parse the state parameter to extract redirectUri and returnPath.
+ * Supports both legacy format (just base64 of redirectUri) and new format
+ * (base64 of JSON with redirectUri + returnPath).
+ */
+function parseState(state: string): { redirectUri: string; returnPath: string } {
+  try {
+    const decoded = atob(state);
+    // Try parsing as JSON first (new format)
+    try {
+      const parsed = JSON.parse(decoded);
+      return {
+        redirectUri: parsed.redirectUri || decoded,
+        returnPath: parsed.returnPath || "/",
+      };
+    } catch {
+      // Legacy format: state is just base64(redirectUri)
+      return {
+        redirectUri: decoded,
+        returnPath: "/",
+      };
+    }
+  } catch {
+    return { redirectUri: "", returnPath: "/" };
+  }
+}
+
 export function registerOAuthRoutes(app: Express) {
   app.get("/api/oauth/callback", async (req: Request, res: Response) => {
     const code = getQueryParam(req, "code");
@@ -44,7 +71,10 @@ export function registerOAuthRoutes(app: Express) {
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
 
-      res.redirect(302, "/");
+      // Redirect to the returnPath from state, or "/" as fallback
+      const { returnPath } = parseState(state);
+      const safePath = returnPath.startsWith("/") ? returnPath : "/";
+      res.redirect(302, safePath);
     } catch (error) {
       console.error("[OAuth] Callback failed", error);
       res.status(500).json({ error: "OAuth callback failed" });

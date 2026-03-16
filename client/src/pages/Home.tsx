@@ -38,10 +38,12 @@ import {
   BookOpen,
   Video,
   MessageCircle,
+  Settings,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 /* ─── Icon map ─── */
 const METRIC_ICONS: Record<string, React.ReactNode> = {
@@ -208,6 +210,7 @@ function SectionHeading({ title, subtitle }: { title: string; subtitle?: string 
 export default function Home() {
   const { lang, toggleLang, t } = useLang();
   const [showAll, setShowAll] = useState(false);
+  const { user } = useAuth();
 
   // Separate featured episodes (with images) from the rest
   const featuredEpisodes = EPISODES.filter((ep) => ep.imageUrl);
@@ -255,6 +258,14 @@ export default function Home() {
               <Globe className="w-3.5 h-3.5" />
               {lang === "zh" ? "EN" : "中文"}
             </button>
+            {user?.role === "admin" && (
+              <Link href="/admin/articles">
+                <span className="flex items-center gap-1.5 text-sm px-3 py-1.5 bg-[#1A1A1A] text-white rounded-sm hover:bg-[#333] transition-colors cursor-pointer">
+                  <Settings className="w-3.5 h-3.5" />
+                  {lang === "zh" ? "管理" : "Admin"}
+                </span>
+              </Link>
+            )}
           </div>
         </div>
       </nav>

@@ -42,3 +42,5 @@
 - [x] 导航栏新增“文章”入口
 - [ ] 节目列表"阅读文稿"按钮链接到对应文章
 - [x] Vitest测试覆盖文章API
+- [x] 修复admin登录后无限循环跳转问题（OAuth state编码returnPath）
+- [x] 为admin用户在导航栏添加管理后台入口
