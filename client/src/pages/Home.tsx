@@ -41,6 +41,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Link } from "wouter";
 
 /* ─── Icon map ─── */
 const METRIC_ICONS: Record<string, React.ReactNode> = {
@@ -236,6 +237,11 @@ export default function Home() {
             <a href="#episodes" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
               {lang === "zh" ? "节目" : "Episodes"}
             </a>
+            <Link href="/articles">
+              <span className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors cursor-pointer">
+                {lang === "zh" ? "文章" : "Articles"}
+              </span>
+            </Link>
             <a href="#services" className="hidden md:block text-sm text-[#555] hover:text-[#1A1A1A] transition-colors">
               {lang === "zh" ? "服务" : "Services"}
             </a>
