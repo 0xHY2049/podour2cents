@@ -54,12 +54,12 @@ export const EPISODE_IMAGES: Record<string, string> = {
 };
 
 export const METRICS = [
-  { value: "19+", label: { zh: "已发布节目", en: "Episodes" }, icon: "mic" },
-  { value: "40,000+", label: { zh: "累计播放量", en: "Total Plays" }, icon: "play" },
+  { value: "20+", label: { zh: "已发布节目", en: "Episodes" }, icon: "mic" },
+  { value: "50,000+", label: { zh: "累计播放量", en: "Total Plays" }, icon: "play" },
   { value: "40%+", label: { zh: "平均完播率", en: "Avg. Completion" }, icon: "chart" },
   { value: "1,000,000+", label: { zh: "全平台阅读", en: "Cross-Platform Reads" }, icon: "eye" },
-  { value: "5,000+", label: { zh: "小宇宙订阅", en: "Podcast Subscribers" }, icon: "users" },
-  { value: "600+", label: { zh: "精英私域社群", en: "Private Community" }, icon: "crown" },
+  { value: "10,000+", label: { zh: "小宇宙订阅", en: "Podcast Subscribers" }, icon: "users" },
+  { value: "900+", label: { zh: "精英私域社群", en: "Private Community" }, icon: "crown" },
 ];
 
 export const HOSTS = [
