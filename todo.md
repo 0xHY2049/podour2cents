@@ -44,3 +44,4 @@
 - [x] Vitest测试覆盖文章API
 - [x] 修复admin登录后无限循环跳转问题（OAuth state编码returnPath）
 - [x] 为admin用户在导航栏添加管理后台入口
+- [ ] 修复登录后cookie无法保存导致反复要求登录的问题
