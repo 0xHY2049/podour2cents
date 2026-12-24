@@ -2,7 +2,7 @@
 
 支无不言 PodOur2Cents 的网站。纯静态页面，没有数据库，也不需要构建。
 
-- `site/data.js`：节目、嘉宾、活动、合作伙伴。发新一期时在 `EPISODES` 最上面加一行，首屏的大数字会自动换。
+- `site/data.js`：节目、嘉宾、活动、合作伙伴。发新一期时在 `EPISODES` 最上面加一行，首屏的「最新一期」会自动换。
 - `site/index.html`：其余文字，中英文写在一起。
 - `site/style.css`、`site/app.js`：样式和交互。
 
