@@ -1,0 +1,16 @@
+# 由 Speaking Gym 的 Caddy 读取（它负责整台服务器的 80/443 和 HTTPS 证书）
+www.podour2cents.com {
+	redir https://podour2cents.com{uri} permanent
+}
+
+podour2cents.com {
+	root * /srv/sites/podour2cents/site
+	encode gzip
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	header /fonts/* Cache-Control "public, max-age=2592000"
+	header /img/* Cache-Control "public, max-age=86400"
+	redir /articles / 302
+	redir /articles/* / 302
+	file_server
+}
